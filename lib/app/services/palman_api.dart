@@ -64,9 +64,16 @@ extension PalmanApi on RenewApi {
     );
   }
 
-  Future<ApiReturnCodeInfo> checkReturnCode({required int buyerId, required String code}) async {
+  Future<ApiReturnCodeInfo> checkReturnCode({
+    required int buyerId,
+    required int returnActTypeId,
+    required String code
+  }) async {
     return ApiReturnCodeInfo.fromJson(
-      await get('v1/palman/return_acts/check_return_code', query: { 'buyerId': buyerId, 'code': code })
+      await get(
+        'v1/palman/return_acts/check_return_code',
+        query: { 'buyerId': buyerId, 'returnActTypeId': returnActTypeId, 'code': code }
+      )
     );
   }
 
