@@ -34,10 +34,11 @@ class ReturnActsRepository extends BaseRepository {
 
   Future<ApiReturnCodeInfo> checkReturnCode({
     required int buyerId,
+    required int returnActTypeId,
     required String code
   }) async {
     try {
-      return await api.checkReturnCode(buyerId: buyerId, code: code);
+      return await api.checkReturnCode(buyerId: buyerId, returnActTypeId: returnActTypeId, code: code);
     } on ApiException catch(e) {
       throw AppError(e.errorMsg);
     } catch(e, trace) {

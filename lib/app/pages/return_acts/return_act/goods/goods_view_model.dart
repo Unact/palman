@@ -255,11 +255,12 @@ class GoodsViewModel extends PageViewModel<GoodsState, GoodsStateStatus> {
     try {
       final info = await returnActsRepository.checkReturnCode(
         buyerId: state.returnActEx.returnAct.buyerId!,
+        returnActTypeId: state.returnActEx.returnAct.returnActTypeId!,
         code: code
       );
       final goods = await returnActsRepository.getBuyerGoods(
         buyerId: state.returnActEx.returnAct.buyerId!,
-        name: state.goodsNameSearch,
+        name: null,
         extraLabel: null,
         categoryId: null,
         goodsIds: null,
@@ -274,7 +275,10 @@ class GoodsViewModel extends PageViewModel<GoodsState, GoodsStateStatus> {
         emit(state.copyWith(status: GoodsStateStatus.scanSuccess));
         emit(state.copyWith(status: GoodsStateStatus.scanClosed));
 
-        await updateReturnActLine(goodsReturnDetail, vol: Optional.of(info.vol.toDouble()), code: info.code);
+        if (info.needCode) {
+          await updateReturnActLine(goodsReturnDetail, vol: Optional.of(info.vol.toDouble()), code: info.code);
+        }
+
         await setGoodsNameSearch(goods.first.name);
       } else {
         emit(state.copyWith(status: GoodsStateStatus.scanFailure, message: 'Товар не найден'));
@@ -287,7 +291,7 @@ class GoodsViewModel extends PageViewModel<GoodsState, GoodsStateStatus> {
   Future<void> _scanBarcode(String code) async {
     final goods = await returnActsRepository.getBuyerGoods(
       buyerId: state.returnActEx.returnAct.buyerId!,
-      name: state.goodsNameSearch,
+      name: null,
       extraLabel: null,
       categoryId: null,
       goodsIds: null,
